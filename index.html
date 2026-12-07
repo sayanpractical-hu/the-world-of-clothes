@@ -1,0 +1,1691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World of Clothes</title>
+
+<style>
+:root {
+  --dark:#17231f;
+  --green:#294b3d;
+  --gold:#c49b55;
+  --cream:#f7f3eb;
+  --white:#fff;
+  --muted:#777;
+  --border:#e8e2d7;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+header {
+  background:var(--dark);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo {
+  font-family:Georgia,serif;
+  font-size:25px;
+  letter-spacing:1px;
+  color:#e4c58e;
+  cursor:pointer;
+}
+.search {
+  display:flex;
+  flex:1;
+  max-width:450px;
+}
+.search input {
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:5px 0 0 5px;
+}
+.search button {
+  border:0;
+  padding:0 18px;
+  background:var(--gold);
+  color:#17231f;
+  border-radius:0 5px 5px 0;
+}
+.header-actions {display:flex;gap:15px;align-items:center}
+.header-actions button {
+  background:transparent;color:white;border:0;
+}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  flex-wrap:wrap;
+  padding:15px;
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+nav button {
+  background:none;border:0;color:var(--dark);
+  font-weight:bold;
+}
+nav button:hover {color:var(--gold)}
+.hero {
+  min-height:340px;
+  padding:65px 8%;
+  display:flex;
+  align-items:center;
+  background:
+   linear-gradient(90deg,rgba(15,29,24,.92),rgba(15,29,24,.25)),
+   url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600') center/cover;
+  color:white;
+}
+.hero-content {max-width:540px}
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(36px,5vw,60px);
+  margin:15px 0;
+}
+.hero p {line-height:1.8;color:#eee}
+.primary {
+  background:var(--gold);
+  color:#17231f;
+  border:0;
+  padding:13px 22px;
+  font-weight:bold;
+  border-radius:4px;
+  margin-top:22px;
+}
+.primary:hover {background:#dfb96f}
+.section {padding:45px 6%}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:25px;
+}
+.section-heading h2 {
+  font-family:Georgia,serif;
+  font-size:30px;
+}
+.muted {color:var(--muted);font-size:14px}
+.filters {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button {
+  padding:9px 16px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:30px;
+}
+.filters button.active,.filters button:hover {
+  background:var(--green);color:white;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:22px;
+}
+.card {
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  transition:.2s;
+}
+.card:hover {transform:translateY(-4px);box-shadow:0 10px 25px #00000012}
+.card img {
+  width:100%;height:260px;object-fit:cover;
+  cursor:pointer;
+}
+.card-info {padding:15px}
+.card-info h3 {font-size:17px;margin-bottom:8px;cursor:pointer}
+.card-info h3:hover {color:var(--green)}
+.price {font-weight:bold;color:var(--green);font-size:19px}
+.old-price {text-decoration:line-through;color:#999;font-size:13px;margin-left:7px}
+.rating {color:#b27c20;margin:9px 0;font-size:14px}
+.card-buttons {display:flex;gap:8px;margin-top:12px}
+.card-buttons button {
+  flex:1;padding:10px 5px;border-radius:4px;font-size:12px;
+  border:1px solid var(--green);
+}
+.view-btn {background:white;color:var(--green)}
+.add-btn {background:var(--green);color:white}
+.page {display:none;min-height:65vh}
+.page.active {display:block}
+.detail-layout {
+  display:grid;
+  grid-template-columns:minmax(260px,1fr) minmax(280px,1fr);
+  gap:40px;
+}
+.detail-image {
+  width:100%;height:470px;object-fit:cover;border-radius:8px;
+}
+.detail-info h1 {font-family:Georgia,serif;font-size:34px;margin:15px 0}
+.detail-info p {line-height:1.8;color:#555;margin:15px 0}
+.detail-info .price {font-size:27px}
+.detail-info label {display:block;margin-top:18px;font-weight:bold}
+.detail-info select,.detail-info input {
+  padding:11px;width:100%;max-width:260px;
+  border:1px solid var(--border);border-radius:4px;margin-top:8px;
+}
+.detail-actions {display:flex;gap:10px;flex-wrap:wrap}
+.detail-actions button {padding:14px 20px;border-radius:4px;border:0}
+.back-btn {
+  background:white;border:1px solid var(--border);
+  padding:10px 16px;margin:25px 0;
+}
+.specs {
+  margin-top:25px;background:white;padding:20px;border-radius:8px;
+}
+.specs p {margin:10px 0}
+.review-form,.review-card,.admin-panel,.login-box {
+  background:white;padding:22px;border:1px solid var(--border);
+  border-radius:8px;margin-bottom:15px;
+}
+.review-form input,.review-form textarea,
+.admin-panel input,.admin-panel textarea,.admin-panel select {
+  display:block;width:100%;padding:12px;margin:10px 0;
+  border:1px solid var(--border);border-radius:4px;
+}
+.review-form textarea,.admin-panel textarea {min-height:90px}
+.review-form button,.admin-panel button,.login-box button {
+  background:var(--green);color:white;border:0;
+  padding:11px 18px;border-radius:4px;
+}
+.stars {font-size:25px;color:#c49b55;cursor:pointer}
+.review-card {line-height:1.7}
+.cart-item {
+  display:flex;gap:15px;background:white;padding:15px;
+  margin-bottom:12px;border-radius:8px;align-items:center;
+}
+.cart-item img {width:85px;height:100px;object-fit:cover}
+.cart-item button {padding:7px 10px}
+.admin-tabs {display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.admin-tabs button {background:#e9e6df;color:#17231f}
+.admin-tabs button.active {background:var(--green);color:white}
+.admin-product {
+  display:flex;justify-content:space-between;gap:15px;
+  align-items:center;background:white;padding:14px;
+  border-bottom:1px solid var(--border);
+}
+.admin-product img {width:55px;height:65px;object-fit:cover}
+
+/* BILLING AND SHIPPING FORM STYLES */
+
+.billing-box {
+  max-width:850px;
+  margin:25px auto;
+  padding:30px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.billing-box h2 {
+  font-family:Georgia,serif;
+  font-size:30px;
+  margin-bottom:10px;
+}
+.billing-description {
+  color:var(--muted);
+  margin-bottom:25px;
+  line-height:1.6;
+}
+.billing-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.billing-field {
+  display:flex;
+  flex-direction:column;
+}
+.billing-field.full {
+  grid-column:1/-1;
+}
+.billing-field label {
+  font-weight:bold;
+  margin-bottom:8px;
+  font-size:14px;
+}
+.required-star {color:#c0392b}
+.billing-field input {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  outline:none;
+}
+.billing-field input:focus {
+  border-color:var(--green);
+  box-shadow:0 0 0 2px #294b3d15;
+}
+.billing-buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+.billing-buttons button {
+  padding:13px 24px;
+  border:0;
+  border-radius:5px;
+  font-weight:bold;
+}
+.save-billing {
+  background:var(--green);
+  color:white;
+}
+.clear-billing {
+  background:#eee;
+  color:var(--dark);
+}
+#billingMessage,#shippingMessage {
+  margin-top:18px;
+  font-weight:bold;
+  line-height:1.5;
+}
+
+/* SHIPPING CHECKBOX */
+
+.same-address {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#f5f3ed;
+  padding:16px;
+  border-radius:6px;
+  margin:20px 0;
+  cursor:pointer;
+}
+.same-address input {
+  width:19px;
+  height:19px;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+.same-address label {
+  font-weight:bold;
+  cursor:pointer;
+}
+.same-address p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+/* ORDER CONFIRMATION PAGE */
+
+.order-confirmation {
+  max-width:850px;
+  margin:35px auto;
+  padding:35px 20px;
+  text-align:center;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.order-circle {
+  width:210px;
+  height:210px;
+  margin:25px auto;
+  border-radius:50%;
+  background:#1769d2;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  box-shadow:0 8px 25px #1769d230;
+}
+.order-circle h2 {
+  font-family:Georgia,serif;
+  font-size:25px;
+  line-height:1.4;
+}
+.order-status {
+  font-family:Georgia,serif;
+  font-size:32px;
+  margin:20px 0;
+  color:var(--dark);
+}
+.order-details {
+  text-align:left;
+  background:#f7f9fc;
+  border:1px solid #e0e7f0;
+  border-radius:8px;
+  padding:22px;
+  margin:25px auto;
+}
+.order-details h3 {margin-bottom:15px}
+.order-product {
+  padding:12px 0;
+  border-bottom:1px solid #ddd;
+  line-height:1.8;
+}
+.order-meta {
+  line-height:2;
+  margin-top:18px;
+}
+.email-status {
+  margin:20px auto;
+  padding:14px;
+  border-radius:6px;
+  background:#f5f3ed;
+  line-height:1.6;
+  max-width:600px;
+  font-weight:bold;
+}
+.email-status.success {
+  color:#176b3a;
+  background:#eaf6ee;
+}
+.email-status.error {
+  color:#a33;
+  background:#fff0ed;
+}
+.email-status.pending {
+  color:#70551e;
+  background:#fff7df;
+}
+
+footer {
+  background:var(--dark);color:white;padding:40px 6%;
+  text-align:center;margin-top:40px;line-height:2;
+}
+footer span {color:#e4c58e}
+.empty {padding:35px;text-align:center;background:white;border-radius:8px}
+
+@media(max-width:700px) {
+  header {justify-content:center}
+  .search {order:3;flex-basis:100%}
+  .detail-layout {grid-template-columns:1fr}
+  .detail-image {height:350px}
+  .section {padding:30px 4%}
+  .hero {padding:45px 6%}
+  .admin-product {flex-wrap:wrap}
+  .billing-grid {grid-template-columns:1fr}
+  .billing-box {padding:20px}
+  .billing-field.full {grid-column:auto}
+  .order-circle {width:180px;height:180px}
+  .order-status {font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" onclick="showPage('home')">THE WORLD OF CLOTHES</div>
+  <div class="search">
+    <input id="searchInput" placeholder="Search for clothing..." oninput="renderProducts()">
+    <button onclick="renderProducts()">Search</button>
+  </div>
+  <div class="header-actions">
+    <button onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="showPage('login')">Vendor Login</button>
+  </div>
+</header>
+
+<nav>
+  <button onclick="filterCategory('All')">All</button>
+  <button onclick="filterCategory('Men')">Men</button>
+  <button onclick="filterCategory('Women')">Women</button>
+  <button onclick="filterCategory('Ethnic')">Ethnic Wear</button>
+  <button onclick="filterCategory('Accessories')">Accessories</button>
+</nav>
+
+<!-- HOME PAGE -->
+
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <p>THE NEW COLLECTION IS HERE</p>
+      <h1>Style is a way to express yourself.</h1>
+      <p>Discover clothing that combines comfort, confidence and timeless fashion.</p>
+      <button class="primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+    </div>
+  </section>
+
+  <section class="section" id="productsSection">
+    <div class="section-heading">
+      <div>
+        <h2>Explore Our Collection</h2>
+        <p class="muted">Find your next favourite outfit.</p>
+      </div>
+      <span class="muted" id="productCount"></span>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+</main>
+
+<!-- PRODUCT DETAILS PAGE -->
+
+<main id="details" class="page">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← Back to shopping</button>
+    <div id="detailContent"></div>
+  </section>
+</main>
+
+<!-- CART PAGE -->
+
+<main id="cart" class="page">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← Continue shopping</button>
+    <h2>Your Shopping Cart</h2>
+    <div id="cartContent" style="margin-top:25px"></div>
+  </section>
+</main>
+
+<!-- BILLING PAGE -->
+
+<main id="billing" class="page">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('cart')">← Back to Cart</button>
+
+    <div class="billing-box">
+      <h2>Billing Information</h2>
+      <p class="billing-description">
+        Please provide your details for your order.
+        Fields marked with <span class="required-star">*</span> are mandatory.
+      </p>
+
+      <form id="billingForm" onsubmit="saveBillingDetails(event)">
+        <div class="billing-grid">
+
+          <div class="billing-field">
+            <label>First Name <span class="required-star">*</span></label>
+            <input id="billFirstName" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>Second Name <span class="required-star">*</span></label>
+            <input id="billSecondName" type="text" required>
+          </div>
+
+          <div class="billing-field full">
+            <label>Address 1 <span class="required-star">*</span></label>
+            <input id="billAddress1" type="text" required>
+          </div>
+
+          <div class="billing-field full">
+            <label>Address 2</label>
+            <input id="billAddress2" type="text">
+          </div>
+
+          <div class="billing-field full">
+            <label>Landmark</label>
+            <input id="billLandmark" type="text">
+          </div>
+
+          <div class="billing-field">
+            <label>PIN Code <span class="required-star">*</span></label>
+            <input id="billPin" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>Country <span class="required-star">*</span></label>
+            <input id="billCountry" type="text" value="India" required>
+          </div>
+
+          <div class="billing-field">
+            <label>State</label>
+            <input id="billState" type="text">
+          </div>
+
+          <div class="billing-field">
+            <label>City</label>
+            <input id="billCity" type="text">
+          </div>
+
+          <div class="billing-field">
+            <label>Mobile Number <span class="required-star">*</span></label>
+            <input id="billMobile" type="tel" required>
+          </div>
+
+          <div class="billing-field">
+            <label>WhatsApp Number <span class="required-star">*</span></label>
+            <input id="billWhatsapp" type="tel" required>
+          </div>
+
+          <div class="billing-field full">
+            <label>Email Address <span class="required-star">*</span></label>
+            <input id="billEmail" type="email" required>
+          </div>
+
+        </div>
+
+        <div class="billing-buttons">
+          <button type="submit" class="save-billing">Save Billing Details</button>
+          <button type="reset" class="clear-billing" onclick="clearBillingMessage()">Clear Form</button>
+        </div>
+
+        <p id="billingMessage" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- SHIPPING PAGE -->
+
+<main id="shipping" class="page">
+  <section class="section">
+
+    <button class="back-btn" onclick="showPage('billing')">
+      ← Back to Billing
+    </button>
+
+    <div class="billing-box">
+
+      <h2>Shipping Information</h2>
+
+      <p class="billing-description">
+        Enter the address where you want your order delivered.
+        Fields marked with <span class="required-star">*</span> are mandatory.
+      </p>
+
+      <div class="same-address">
+        <input
+          type="checkbox"
+          id="sameAsBilling"
+          onchange="copyBillingToShipping()"
+        >
+
+        <div>
+          <label for="sameAsBilling">As Billing</label>
+          <p>Use the same information that you provided on the Billing page.</p>
+        </div>
+      </div>
+
+      <form id="shippingForm" onsubmit="saveShippingDetails(event)">
+
+        <div class="billing-grid">
+
+          <div class="billing-field full">
+            <label>Full Name <span class="required-star">*</span></label>
+            <input id="shipName" type="text" required>
+          </div>
+
+          <div class="billing-field full">
+            <label>Address 1 <span class="required-star">*</span></label>
+            <input id="shipAddress1" type="text" required>
+          </div>
+
+          <div class="billing-field full">
+            <label>Address 2 <span class="required-star">*</span></label>
+            <input id="shipAddress2" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>PIN Code <span class="required-star">*</span></label>
+            <input id="shipPin" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>Country <span class="required-star">*</span></label>
+            <input id="shipCountry" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>State <span class="required-star">*</span></label>
+            <input id="shipState" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>City <span class="required-star">*</span></label>
+            <input id="shipCity" type="text" required>
+          </div>
+
+          <div class="billing-field">
+            <label>Mobile Number <span class="required-star">*</span></label>
+            <input id="shipMobile" type="tel" required>
+          </div>
+
+          <div class="billing-field">
+            <label>Email Address <span class="required-star">*</span></label>
+            <input id="shipEmail" type="email" required>
+          </div>
+
+        </div>
+
+        <div class="billing-buttons">
+          <button type="submit" class="save-billing">
+            Save Shipping Details
+          </button>
+
+          <button type="reset" class="clear-billing"
+            onclick="clearShippingCheckbox()">
+            Clear Form
+          </button>
+        </div>
+
+        <p id="shippingMessage" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+  </section>
+</main>
+
+<!-- ORDER CONFIRMATION PAGE -->
+
+<main id="orderConfirmation" class="page">
+  <section class="section">
+
+    <div class="order-confirmation">
+
+      <div class="order-circle">
+        <h2>Thank You for Your Order!</h2>
+      </div>
+
+      <h1 class="order-status">The order is placed.</h1>
+
+      <p class="muted">
+        Thank you for shopping with The World of Clothes.
+      </p>
+
+      <!-- EMAIL DELIVERY STATUS -->
+      <p id="emailStatus" class="email-status pending" aria-live="polite">
+        Your order confirmation email is being prepared...
+      </p>
+
+      <div class="order-details">
+        <h3>Order Details</h3>
+
+        <div id="confirmedProducts"></div>
+
+        <div class="order-meta">
+          <p><b>Billing Name:</b> <span id="confirmedBillingName"></span></p>
+          <p><b>Order Date:</b> <span id="confirmedDate"></span></p>
+          <p><b>Order Time:</b> <span id="confirmedTime"></span></p>
+        </div>
+      </div>
+
+      <button class="primary" onclick="showPage('home')">
+        Continue Shopping
+      </button>
+
+    </div>
+
+  </section>
+</main>
+
+<!-- VENDOR LOGIN -->
+
+<!-- VENDOR LOGIN -->
+
+<main id="login" class="page">
+  <section class="section">
+    <div class="login-box" style="max-width:430px;margin:35px auto">
+      <h2>Vendor Login</h2>
+      <p class="muted">Sign in to manage your store.</p>
+
+      <form onsubmit="loginVendor(event)">
+        <input id="username" placeholder="Username" required>
+        <input id="password" type="password" placeholder="Password" required>
+        <button type="submit">Login to Management</button>
+      </form>
+
+      <p id="loginMessage" style="color:#b33;margin-top:12px"></p>
+    </div>
+
+    <!-- NEW BACK TO HOME BUTTON -->
+    <div style="text-align:center">
+      <button class="back-btn" onclick="showPage('home')">
+        ← Back to Home Page
+      </button>
+    </div>
+
+  </section>
+</main>
+<!-- MANAGEMENT PAGE -->
+
+<!-- MANAGEMENT PAGE -->
+
+<main id="management" class="page">
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Store Management</h2>
+        <p class="muted">Manage products and your clothing collection.</p>
+      </div>
+      <button class="primary" onclick="logoutVendor()">Logout</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="active" onclick="adminTab('products',this)">Products</button>
+      <button onclick="adminTab('add',this)">Add Product</button>
+    </div>
+
+    <div id="adminProducts"></div>
+
+    <div id="adminAdd" style="display:none">
+      <div class="admin-panel">
+        <h3 id="formTitle">Add New Product</h3>
+        <form onsubmit="saveProduct(event)">
+          <input type="hidden" id="editId">
+          <label>Product name</label>
+          <input id="pName" placeholder="Product name" required>
+          <label>Category</label>
+          <select id="pCategory">
+            <option>Men</option>
+            <option>Women</option>
+            <option>Ethnic</option>
+            <option>Accessories</option>
+          </select>
+          <label>Price (₹)</label>
+          <input id="pPrice" type="number" min="1" required>
+          <label>Old price (₹)</label>
+          <input id="pOldPrice" type="number" min="0">
+          <label>Image URL</label>
+          <input id="pImage" placeholder="https://example.com/image.jpg" required>
+          <label>Description</label>
+          <textarea id="pDescription" placeholder="Describe your product"></textarea>
+          <label>Available sizes (comma separated)</label>
+          <input id="pSizes" value="S, M, L, XL">
+          <button type="submit">Save Product</button>
+          <button type="button" onclick="resetProductForm()" style="background:#777">Clear</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- BACK TO HOME BUTTON -->
+    <div style="text-align:center;margin-top:30px">
+      <button class="back-btn" onclick="showPage('home')">
+        ← Back to Home Page
+      </button>
+    </div>
+
+  </section>
+</main>
+
+<!-- EMAILJS BROWSER SDK -->
+<script
+  type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+</script>
+
+<script>
+
+// ---------------- EMAILJS CONFIGURATION ----------------
+
+// These are your EmailJS account identifiers.
+// The public key is intended for use in browser-side code.
+
+const EMAILJS_SERVICE_ID = "service_8tpsosv";
+const EMAILJS_TEMPLATE_ID = "template_xl5tzzq";
+const EMAILJS_PUBLIC_KEY = "kU8phR6gNYJdE3LB8";
+
+// Initialize EmailJS.
+if (window.emailjs) {
+  emailjs.init({
+    publicKey: EMAILJS_PUBLIC_KEY,
+
+    // Prevent repeated email requests from being sent too quickly.
+    limitRate: {
+      id: "woc-order-confirmation",
+      throttle: 10000
+    }
+  });
+}
+
+// ---------------- PRODUCT DATA ----------------
+
+const starterProducts = [
+ {id:1,name:"Classic White Shirt",category:"Men",price:999,oldPrice:1499,
+ image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700",
+ description:"A timeless white shirt designed for everyday comfort and smart occasions.",
+ sizes:["S","M","L","XL"],rating:4.5},
+ {id:2,name:"Elegant Summer Dress",category:"Women",price:1499,oldPrice:2199,
+ image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700",
+ description:"A beautiful summer dress with an elegant and comfortable fit.",
+ sizes:["S","M","L"],rating:4.7},
+ {id:3,name:"Premium Denim Jacket",category:"Men",price:1899,oldPrice:2499,
+ image:"https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?w=700",
+ description:"A versatile denim jacket that gives your outfit a stylish finish.",
+ sizes:["M","L","XL"],rating:4.4},
+ {id:4,name:"Floral Kurti",category:"Ethnic",price:899,oldPrice:1299,
+ image:"https://images.unsplash.com/photo-1583391733956-6c78276477e8?w=700",
+ description:"A comfortable floral kurti for casual and festive occasions.",
+ sizes:["S","M","L","XL"],rating:4.6},
+ {id:5,name:"Casual Hoodie",category:"Men",price:1199,oldPrice:1699,
+ image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700",
+ description:"A soft and comfortable hoodie for relaxed everyday styling.",
+ sizes:["M","L","XL"],rating:4.3},
+ {id:6,name:"Women's Handbag",category:"Accessories",price:1299,oldPrice:1799,
+ image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700",
+ description:"A stylish everyday handbag with a spacious interior.",
+ sizes:["One Size"],rating:4.8},
+ {id:7,name:"Elegant Black Top",category:"Women",price:799,oldPrice:1199,
+ image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700",
+ description:"A simple and elegant black top for everyday wear.",
+ sizes:["S","M","L"],rating:4.2},
+ {id:8,name:"Traditional Kurta",category:"Ethnic",price:1599,oldPrice:2199,
+ image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700",
+ description:"A traditional kurta suitable for special occasions.",
+ sizes:["M","L","XL"],rating:4.6}
+];
+
+let products = JSON.parse(localStorage.getItem("wocProducts")) || starterProducts;
+let reviews = JSON.parse(localStorage.getItem("wocReviews")) || {};
+let cart = JSON.parse(localStorage.getItem("wocCart")) || [];
+let selectedCategory = "All";
+let currentProduct = null;
+let selectedRating = 5;
+let loggedIn = false;
+
+function saveData() {
+  localStorage.setItem("wocProducts",JSON.stringify(products));
+  localStorage.setItem("wocReviews",JSON.stringify(reviews));
+  localStorage.setItem("wocCart",JSON.stringify(cart));
+}
+
+function money(value) {
+  return "₹" + Number(value).toLocaleString("en-IN");
+}
+
+function averageRating(product) {
+  const list = reviews[product.id] || [];
+  if (!list.length) return product.rating || 0;
+  return list.reduce((sum,r)=>sum+r.rating,0)/list.length;
+}
+
+function showPage(page) {
+  if(page==="management" && !loggedIn) page="login";
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  window.scrollTo(0,0);
+
+  if(page==="cart") renderCart();
+  if(page==="management") renderAdminProducts();
+  if(page==="billing") loadBillingDetails();
+  if(page==="shipping") loadShippingDetails();
+}
+
+// ---------------- HOME AND PRODUCTS ----------------
+
+function renderFilters() {
+  const categories=["All","Men","Women","Ethnic","Accessories"];
+  document.getElementById("filters").innerHTML=categories.map(c=>
+    `<button class="${selectedCategory===c?'active':''}" onclick="filterCategory('${c}')">${c}</button>`
+  ).join("");
+}
+
+function filterCategory(category) {
+  selectedCategory=category;
+  renderFilters();
+  renderProducts();
+  document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+}
+
+function renderProducts() {
+  const query=document.getElementById("searchInput").value.toLowerCase();
+  const list=products.filter(p=>
+    (selectedCategory==="All" || p.category===selectedCategory) &&
+    (p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query))
+  );
+
+  document.getElementById("productCount").textContent=list.length+" products";
+
+  document.getElementById("productGrid").innerHTML=list.length ? list.map(p=>`
+    <article class="card">
+      <img src="${safe(p.image)}" alt="${safe(p.name)}" onclick="openProduct(${p.id})" onerror="this.src='https://placehold.co/500x600?text=Product'">
+      <div class="card-info">
+        <h3 onclick="openProduct(${p.id})">${safe(p.name)}</h3>
+        <div class="price">${money(p.price)}
+          <span class="old-price">${money(p.oldPrice||p.price)}</span>
+        </div>
+        <div class="rating">★ ${averageRating(p).toFixed(1)} / 5</div>
+        <div class="card-buttons">
+          <button class="view-btn" onclick="openProduct(${p.id})">View Details</button>
+          <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  `).join("") : `<div class="empty">No products found.</div>`;
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+// ---------------- PRODUCT DETAILS ----------------
+
+function openProduct(id) {
+  currentProduct=products.find(p=>p.id===id);
+  if(!currentProduct) return;
+
+  const p=currentProduct;
+  const list=reviews[p.id]||[];
+
+  document.getElementById("detailContent").innerHTML=`
+    <div class="detail-layout">
+      <div>
+        <img class="detail-image" src="${safe(p.image)}" onerror="this.src='https://placehold.co/600x700?text=Product'">
+      </div>
+      <div class="detail-info">
+        <p>${safe(p.category)} Collection</p>
+        <h1>${safe(p.name)}</h1>
+        <div class="rating">★ ${averageRating(p).toFixed(1)} / 5 (${list.length} customer reviews)</div>
+        <div class="price">${money(p.price)}
+          <span class="old-price">${money(p.oldPrice||p.price)}</span>
+        </div>
+        <p>${safe(p.description)}</p>
+        <label for="sizeSelect">Select Size</label>
+        <select id="sizeSelect">
+          ${(p.sizes||["S","M","L","XL"]).map(s=>`<option>${safe(s)}</option>`).join("")}
+        </select>
+        <div class="detail-actions">
+          <button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+          <button class="primary" onclick="addToCart(${p.id});showPage('cart')">Buy Now</button>
+        </div>
+        <div class="specs">
+          <h3>Product Information</h3>
+          <p><b>Category:</b> ${safe(p.category)}</p>
+          <p><b>Available sizes:</b> ${safe((p.sizes||[]).join(", "))}</p>
+          <p><b>Customer rating:</b> ${averageRating(p).toFixed(1)} / 5</p>
+          <p><b>Product ID:</b> WOC-${p.id}</p>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top:40px">
+      <div class="section-heading">
+        <h2>Customer Reviews</h2>
+        <span class="rating">★ ${averageRating(p).toFixed(1)} / 5</span>
+      </div>
+      <div class="review-form">
+        <h3>Write a Review</h3>
+        <p class="muted">Share your experience with this product.</p>
+        <form onsubmit="submitReview(event,${p.id})">
+          <input id="reviewName" placeholder="Your name" maxlength="40" required>
+          <div class="stars" id="ratingStars">
+            ${[1,2,3,4,5].map(n=>`<span onclick="chooseRating(${n})" data-star="${n}">★</span>`).join("")}
+          </div>
+          <textarea id="reviewText" placeholder="Write your review..." maxlength="500" required></textarea>
+          <button type="submit">Submit Review</button>
+        </form>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+
+    <section style="margin-top:40px">
+      <div class="section-heading"><h2>You May Also Like</h2></div>
+      <div class="grid" id="recommendations"></div>
+    </section>
+  `;
+
+  chooseRating(5);
+  renderReviews(p.id);
+  renderRecommendations(p.id);
+  showPage("details");
+}
+
+function chooseRating(n) {
+  selectedRating=n;
+  document.querySelectorAll("#ratingStars span").forEach(s=>{
+    s.style.color=Number(s.dataset.star)<=n?"#c49b55":"#ccc";
+  });
+}
+
+function submitReview(event,id) {
+  event.preventDefault();
+  const name=document.getElementById("reviewName").value.trim();
+  const text=document.getElementById("reviewText").value.trim();
+  if(!name||!text) return;
+
+  if(!reviews[id]) reviews[id]=[];
+  reviews[id].unshift({
+    name,text,rating:selectedRating,date:new Date().toLocaleDateString()
+  });
+  saveData();
+  openProduct(id);
+}
+
+function renderReviews(id) {
+  const list=reviews[id]||[];
+  document.getElementById("reviewList").innerHTML=list.length ? list.map(r=>`
+    <div class="review-card">
+      <b>${safe(r.name)}</b>
+      <div class="rating">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+      <p>${safe(r.text)}</p>
+      <small class="muted">${safe(r.date)}</small>
+    </div>
+  `).join("") : `<p class="muted">No customer reviews yet. Be the first to review this product!</p>`;
+}
+
+function renderRecommendations(id) {
+  const current=products.find(p=>p.id===id);
+  const related=products.filter(p=>p.id!==id && p.category===current.category);
+  const others=products.filter(p=>p.id!==id && p.category!==current.category);
+  const list=[...related,...others].slice(0,4);
+
+  document.getElementById("recommendations").innerHTML=list.map(p=>`
+    <article class="card">
+      <img src="${safe(p.image)}" alt="${safe(p.name)}" onclick="openProduct(${p.id})">
+      <div class="card-info">
+        <h3 onclick="openProduct(${p.id})">${safe(p.name)}</h3>
+        <div class="price">${money(p.price)}</div>
+        <div class="rating">★ ${averageRating(p).toFixed(1)}</div>
+        <button class="add-btn" style="width:100%;padding:10px" onclick="openProduct(${p.id})">View Product</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+// ---------------- SHOPPING CART ----------------
+
+function addToCart(id) {
+  const size=document.getElementById("sizeSelect")?.value || "M";
+  const existing=cart.find(c=>c.id===id && c.size===size);
+  if(existing) existing.quantity++;
+  else cart.push({id,size,quantity:1});
+  saveData();
+  updateCartCount();
+  alert("Product added to your cart!");
+}
+
+function updateCartCount() {
+  document.getElementById("cartCount").textContent=
+    cart.reduce((sum,item)=>sum+item.quantity,0);
+}
+
+function renderCart() {
+  const content=document.getElementById("cartContent");
+  if(!cart.length) {
+    content.innerHTML='<div class="empty">Your cart is empty. Start shopping!</div>';
+    return;
+  }
+
+  let total=0;
+  content.innerHTML=cart.map((item,index)=>{
+    const p=products.find(x=>x.id===item.id);
+    if(!p) return "";
+    total+=p.price*item.quantity;
+    return `
+      <div class="cart-item">
+        <img src="${safe(p.image)}">
+        <div style="flex:1">
+          <b>${safe(p.name)}</b>
+          <p>Size: ${safe(item.size)}</p>
+          <p>${money(p.price)} × ${item.quantity}</p>
+          <button onclick="changeQuantity(${index},-1)">−</button>
+          <button onclick="changeQuantity(${index},1)">+</button>
+          <button onclick="removeCartItem(${index})">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join("")+`
+    <h2 style="margin-top:25px">Total: ${money(total)}</h2>
+    <button class="primary" onclick="checkout()">Place Order</button>
+  `;
+}
+
+function changeQuantity(index,change) {
+  cart[index].quantity+=change;
+  if(cart[index].quantity<=0) cart.splice(index,1);
+  saveData();updateCartCount();renderCart();
+}
+
+function removeCartItem(index) {
+  cart.splice(index,1);
+  saveData();updateCartCount();renderCart();
+}
+
+function checkout() {
+  if(!cart.length) {
+    alert("Your cart is empty!");
+    return;
+  }
+  showPage("billing");
+}
+
+// ---------------- BILLING SYSTEM ----------------
+
+const BILLING_STORAGE_KEY = "wocBillingDetails";
+
+function loadBillingDetails() {
+  const savedDetails = JSON.parse(
+    localStorage.getItem(BILLING_STORAGE_KEY)
+  ) || {};
+
+  document.getElementById("billFirstName").value=savedDetails.firstName||"";
+  document.getElementById("billSecondName").value=savedDetails.secondName||"";
+  document.getElementById("billAddress1").value=savedDetails.address1||"";
+  document.getElementById("billAddress2").value=savedDetails.address2||"";
+  document.getElementById("billLandmark").value=savedDetails.landmark||"";
+  document.getElementById("billPin").value=savedDetails.pinCode||"";
+  document.getElementById("billCountry").value=savedDetails.country||"India";
+  document.getElementById("billState").value=savedDetails.state||"";
+  document.getElementById("billCity").value=savedDetails.city||"";
+  document.getElementById("billMobile").value=savedDetails.mobileNumber||"";
+  document.getElementById("billWhatsapp").value=savedDetails.whatsappNumber||"";
+  document.getElementById("billEmail").value=savedDetails.email||"";
+
+  document.getElementById("billingMessage").textContent="";
+}
+
+function saveBillingDetails(event) {
+  event.preventDefault();
+
+  const billingDetails = {
+    firstName:document.getElementById("billFirstName").value.trim(),
+    secondName:document.getElementById("billSecondName").value.trim(),
+    address1:document.getElementById("billAddress1").value.trim(),
+    address2:document.getElementById("billAddress2").value.trim(),
+    landmark:document.getElementById("billLandmark").value.trim(),
+    pinCode:document.getElementById("billPin").value.trim(),
+    country:document.getElementById("billCountry").value.trim(),
+    state:document.getElementById("billState").value.trim(),
+    city:document.getElementById("billCity").value.trim(),
+    mobileNumber:document.getElementById("billMobile").value.trim(),
+    whatsappNumber:document.getElementById("billWhatsapp").value.trim(),
+    email:document.getElementById("billEmail").value.trim()
+  };
+
+  try {
+    localStorage.setItem(
+      BILLING_STORAGE_KEY,
+      JSON.stringify(billingDetails)
+    );
+
+    document.getElementById("billingMessage").style.color="#294b3d";
+    document.getElementById("billingMessage").textContent=
+      "Billing details saved successfully! Opening Shipping...";
+
+    showPage("shipping");
+
+  } catch(error) {
+    document.getElementById("billingMessage").style.color="#b33";
+    document.getElementById("billingMessage").textContent=
+      "Unable to save your information. Please check browser storage.";
+  }
+}
+
+function clearBillingMessage() {
+  document.getElementById("billingMessage").textContent="";
+}
+
+// ---------------- SHIPPING SYSTEM ----------------
+
+const SHIPPING_STORAGE_KEY = "wocShippingDetails";
+
+function loadShippingDetails() {
+
+  const saved = JSON.parse(
+    localStorage.getItem(SHIPPING_STORAGE_KEY)
+  ) || {};
+
+  document.getElementById("shipName").value=saved.name||"";
+  document.getElementById("shipAddress1").value=saved.address1||"";
+  document.getElementById("shipAddress2").value=saved.address2||"";
+  document.getElementById("shipPin").value=saved.pinCode||"";
+  document.getElementById("shipCountry").value=saved.country||"";
+  document.getElementById("shipState").value=saved.state||"";
+  document.getElementById("shipCity").value=saved.city||"";
+  document.getElementById("shipMobile").value=saved.mobileNumber||"";
+  document.getElementById("shipEmail").value=saved.email||"";
+
+  document.getElementById("sameAsBilling").checked=
+    saved.sameAsBilling===true;
+
+  document.getElementById("shippingMessage").textContent="";
+}
+
+function copyBillingToShipping() {
+
+  const checkbox=document.getElementById("sameAsBilling");
+
+  if(checkbox.checked) {
+
+    const billing = JSON.parse(
+      localStorage.getItem(BILLING_STORAGE_KEY)
+    );
+
+    if(!billing) {
+      alert("Please save your Billing information first.");
+      checkbox.checked=false;
+      return;
+    }
+
+    document.getElementById("shipName").value=
+      [billing.firstName,billing.secondName].filter(Boolean).join(" ");
+
+    document.getElementById("shipAddress1").value=
+      billing.address1||"";
+
+    document.getElementById("shipAddress2").value=
+      [billing.address2,billing.landmark].filter(Boolean).join(", ");
+
+    document.getElementById("shipPin").value=
+      billing.pinCode||"";
+
+    document.getElementById("shipCountry").value=
+      billing.country||"";
+
+    document.getElementById("shipState").value=
+      billing.state||"";
+
+    document.getElementById("shipCity").value=
+      billing.city||"";
+
+    document.getElementById("shipMobile").value=
+      billing.mobileNumber||"";
+
+    document.getElementById("shipEmail").value=
+      billing.email||"";
+
+  } else {
+
+    document.getElementById("shippingForm").reset();
+
+  }
+
+  document.getElementById("shippingMessage").textContent="";
+}
+
+function clearShippingCheckbox() {
+  document.getElementById("sameAsBilling").checked=false;
+  document.getElementById("shippingMessage").textContent="";
+}
+
+// Save shipping information and create the order.
+function saveShippingDetails(event) {
+
+  event.preventDefault();
+
+  const shippingDetails = {
+
+    name:document.getElementById("shipName").value.trim(),
+
+    address1:document.getElementById("shipAddress1").value.trim(),
+
+    address2:document.getElementById("shipAddress2").value.trim(),
+
+    pinCode:document.getElementById("shipPin").value.trim(),
+
+    country:document.getElementById("shipCountry").value.trim(),
+
+    state:document.getElementById("shipState").value.trim(),
+
+    city:document.getElementById("shipCity").value.trim(),
+
+    mobileNumber:document.getElementById("shipMobile").value.trim(),
+
+    email:document.getElementById("shipEmail").value.trim(),
+
+    sameAsBilling:document.getElementById("sameAsBilling").checked
+
+  };
+
+  try {
+
+    // Save shipping information.
+    localStorage.setItem(
+      SHIPPING_STORAGE_KEY,
+      JSON.stringify(shippingDetails)
+    );
+
+    // Create the order using the current cart.
+    const order = createOrderDetails();
+
+    if (!order.items.length) {
+      alert("Your cart is empty. Please add products before ordering.");
+      return;
+    }
+
+    if (!order.billingEmail) {
+      alert("Please enter a valid billing email address.");
+      showPage("billing");
+      return;
+    }
+
+    // Save the latest order.
+    localStorage.setItem(
+      ORDER_STORAGE_KEY,
+      JSON.stringify(order)
+    );
+
+    // Clear the cart after successfully saving the order.
+    cart = [];
+    saveData();
+    updateCartCount();
+
+    // Display the confirmation page immediately.
+    displayOrderConfirmation(order);
+
+    // Send the customer's email in the background.
+    sendOrderConfirmationEmail(order);
+
+  } catch(error) {
+
+    document.getElementById("shippingMessage").style.color="#b33";
+
+    document.getElementById("shippingMessage").textContent=
+      "Unable to complete your order. Please try again.";
+
+  }
+}
+
+// ---------------- ORDER CONFIRMATION SYSTEM ----------------
+
+const ORDER_STORAGE_KEY = "wocLastOrder";
+
+// Collect product, billing, shipping and date/time details.
+function createOrderDetails() {
+
+  const billing = JSON.parse(
+    localStorage.getItem(BILLING_STORAGE_KEY)
+  ) || {};
+
+  const shipping = JSON.parse(
+    localStorage.getItem(SHIPPING_STORAGE_KEY)
+  ) || {};
+
+  const now = new Date();
+
+  const orderItems = cart.map(item => {
+
+    const product = products.find(p => p.id === item.id);
+
+    if (!product) return null;
+
+    return {
+      name: product.name,
+      size: item.size,
+      quantity: item.quantity,
+      price: product.price
+    };
+
+  }).filter(Boolean);
+
+  return {
+
+    items: orderItems,
+
+    billingName: [
+      billing.firstName,
+      billing.secondName
+    ].filter(Boolean).join(" "),
+
+    orderDate: now.toLocaleDateString("en-IN"),
+
+    orderTime: now.toLocaleTimeString("en-IN"),
+
+    billingEmail: billing.email || "",
+
+    shippingDetails: shipping,
+
+    total: orderItems.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    )
+  };
+}
+
+// Display order confirmation information.
+function displayOrderConfirmation(order) {
+
+  document.getElementById("confirmedBillingName").textContent =
+    order.billingName || "Customer";
+
+  document.getElementById("confirmedDate").textContent =
+    order.orderDate;
+
+  document.getElementById("confirmedTime").textContent =
+    order.orderTime;
+
+  document.getElementById("confirmedProducts").innerHTML =
+    order.items.map(item => `
+      <div class="order-product">
+        <b>${safe(item.name)}</b>
+        <p>Size: ${safe(item.size)}</p>
+        <p>Quantity: ${item.quantity}</p>
+        <p>Price: ${money(item.price)}</p>
+      </div>
+    `).join("");
+
+  const emailStatus = document.getElementById("emailStatus");
+  emailStatus.className = "email-status pending";
+  emailStatus.textContent =
+    "Your order confirmation email is being prepared...";
+
+  showPage("orderConfirmation");
+}
+
+// ---------------- EMAILJS ORDER EMAIL ----------------
+
+async function sendOrderConfirmationEmail(order) {
+
+  const status = document.getElementById("emailStatus");
+
+  // Check whether the EmailJS SDK loaded.
+  if (!window.emailjs) {
+    status.className = "email-status error";
+    status.textContent =
+      "Your order is placed, but the email service could not load. Please check your internet connection.";
+    return;
+  }
+
+  // Check the customer's email address.
+  if (!order.billingEmail) {
+    status.className = "email-status error";
+    status.textContent =
+      "Your order is placed, but no customer email address was found.";
+    return;
+  }
+
+  status.className = "email-status pending";
+  status.textContent = "Sending your order confirmation email...";
+
+  // Format the products for the email template.
+  const orderItemsText = order.items.map((item, index) => {
+    return (
+      (index + 1) + ". " + item.name +
+      "\n   Size: " + item.size +
+      "\n   Quantity: " + item.quantity +
+      "\n   Price: " + money(item.price) +
+      "\n   Subtotal: " + money(item.price * item.quantity)
+    );
+  }).join("\n\n");
+
+  // Format the shipping address.
+  const shipping = order.shippingDetails || {};
+
+  const shippingAddress = [
+    shipping.name,
+    shipping.address1,
+    shipping.address2,
+    shipping.city,
+    shipping.state,
+    shipping.pinCode,
+    shipping.country
+  ].filter(Boolean).join(", ");
+
+  // These variable names must match your EmailJS template.
+  const templateParams = {
+
+    to_email: order.billingEmail,
+
+    customer_name: order.billingName || "Customer",
+
+    order_date: order.orderDate,
+
+    order_time: order.orderTime,
+
+    order_items: orderItemsText,
+
+    order_total: money(order.total),
+
+    shipping_address: shippingAddress || "Not provided"
+
+  };
+
+  try {
+
+    const response = await emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      templateParams,
+      {
+        publicKey: EMAILJS_PUBLIC_KEY
+      }
+    );
+
+    console.log("EmailJS success:", response.status, response.text);
+
+    status.className = "email-status success";
+    status.textContent =
+      "Order confirmation email sent successfully to " +
+      order.billingEmail +
+      ". Please check your inbox.";
+
+  } catch(error) {
+
+    console.error("EmailJS error:", error);
+
+    status.className = "email-status error";
+    status.textContent =
+      "Your order is placed, but the confirmation email could not be sent. Please check your email address or try again later.";
+
+  }
+}
+
+// ---------------- VENDOR MANAGEMENT ----------------
+
+function loginVendor(event) {
+  event.preventDefault();
+  const username=document.getElementById("username").value;
+  const password=document.getElementById("password").value;
+
+  if(username==="sayan" && password==="sayanin") {
+    loggedIn=true;
+    document.getElementById("loginMessage").textContent="";
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+    showPage("management");
+  } else {
+    document.getElementById("loginMessage").textContent="Incorrect username or password.";
+  }
+}
+
+function logoutVendor() {
+  loggedIn=false;
+  showPage("home");
+}
+
+function adminTab(tab,button) {
+  document.getElementById("adminProducts").style.display=tab==="products"?"block":"none";
+  document.getElementById("adminAdd").style.display=tab==="add"?"block":"none";
+  document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  if(tab==="products") renderAdminProducts();
+  if(tab==="add") resetProductForm();
+}
+
+function renderAdminProducts() {
+  document.getElementById("adminProducts").innerHTML=products.map(p=>`
+    <div class="admin-product">
+      <img src="${safe(p.image)}">
+      <div style="flex:1">
+        <b>${safe(p.name)}</b>
+        <p class="muted">${safe(p.category)} · ${money(p.price)}</p>
+      </div>
+      <button onclick="editProduct(${p.id})">Edit</button>
+      <button onclick="deleteProduct(${p.id})" style="background:#a33">Delete</button>
+    </div>
+  `).join("");
+}
+
+function editProduct(id) {
+  const p=products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById("editId").value=p.id;
+  document.getElementById("pName").value=p.name;
+  document.getElementById("pCategory").value=p.category;
+  document.getElementById("pPrice").value=p.price;
+  document.getElementById("pOldPrice").value=p.oldPrice||"";
+  document.getElementById("pImage").value=p.image;
+  document.getElementById("pDescription").value=p.description;
+  document.getElementById("pSizes").value=(p.sizes||[]).join(", ");
+  document.getElementById("formTitle").textContent="Edit Product";
+  document.querySelectorAll(".admin-tabs button")[1].click();
+}
+
+function saveProduct(event) {
+  event.preventDefault();
+  const id=Number(document.getElementById("editId").value);
+  const product={
+    id:id || Date.now(),
+    name:document.getElementById("pName").value.trim(),
+    category:document.getElementById("pCategory").value,
+    price:Number(document.getElementById("pPrice").value),
+    oldPrice:Number(document.getElementById("pOldPrice").value)||0,
+    image:document.getElementById("pImage").value.trim(),
+    description:document.getElementById("pDescription").value.trim(),
+    sizes:document.getElementById("pSizes").value.split(",").map(s=>s.trim()).filter(Boolean),
+    rating:0
+  };
+
+  if(!product.name||!product.image||product.price<=0) {
+    alert("Please enter valid product information.");
+    return;
+  }
+
+  if(id) {
+    const index=products.findIndex(p=>p.id===id);
+    if(index!==-1) {
+      product.rating=products[index].rating||0;
+      products[index]=product;
+    }
+  } else {
+    products.unshift(product);
+  }
+
+  saveData();
+  resetProductForm();
+  renderProducts();
+  renderAdminProducts();
+  document.querySelectorAll(".admin-tabs button")[0].click();
+  alert("Product saved successfully!");
+}
+
+function resetProductForm() {
+  document.querySelector("#adminAdd form").reset();
+  document.getElementById("editId").value="";
+  document.getElementById("formTitle").textContent="Add New Product";
+}
+
+function deleteProduct(id) {
+  if(!confirm("Are you sure you want to delete this product?")) return;
+  products=products.filter(p=>p.id!==id);
+  delete reviews[id];
+  cart=cart.filter(c=>c.id!==id);
+  saveData();
+  renderProducts();
+  renderAdminProducts();
+  updateCartCount();
+}
+
+// ---------------- INITIALIZATION ----------------
+
+renderFilters();
+renderProducts();
+updateCartCount();
+
+</script>
+
+</body>
+</html>
